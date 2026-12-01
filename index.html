@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CENDERME | Oyun Portalı</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  --bg-dark: #090b10;
+  --card-bg: #131722;
+  --accent: #00f0ff;
+  --accent-2: #ff2a5f;
+  --text-main: #ffffff;
+  --text-muted: #8b949e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(255, 42, 95, 0.08) 0%, transparent 40%);
+}
+
+/* Üst Menü (Navbar) */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background: rgba(9, 11, 16, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+}
+
+.user-badge {
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Kapak Bölümü (Hero) */
+.hero {
+  position: relative;
+  margin: 30px 5% 45px;
+  padding: 70px 40px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #121826 0%, #0a0d14 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.18) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--accent-2);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 6px;
+  letter-spacing: 1.5px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  background: linear-gradient(to right, #ffffff, #a5b4fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.7);
+}
+
+/* Oyunlar Başlığı ve Filtre */
+.section-header {
+  padding: 0 5%;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.section-header h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  border-left: 4px solid var(--accent);
+  padding-left: 12px;
+}
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: rgba(0, 240, 255, 0.14);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Oyun Kartları Izgarası */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+  padding: 0 5% 60px;
+}
+
+.game-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(0, 240, 255, 0.15);
+}
+
+.game-cover {
+  height: 170px;
+  background: linear-gradient(45deg, #1b2234, #283149);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.game-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game-cover-placeholder {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  color: rgba(255, 255, 255, 0.15);
+  font-weight: 900;
+}
+
+.genre-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(9, 11, 16, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.game-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.game-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.game-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.play-btn {
+  display: block;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+
+.game-card:hover .play-btn {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+
+/* Oyun Penceresi (Modal) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 11, 0.88);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 720px;
+  background: var(--card-bg);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px;
+  background: #0e121b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.close-btn {
+  background: rgba(255, 42, 95, 0.15);
+  border: 1px solid var(--accent-2);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 24px;
+  text-align: center;
+}
+
+.game-stage {
+  background: #090b10;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 24px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.target-box {
+  width: 76px;
+  height: 76px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.5);
+  user-select: none;
+}
+
+.action-btn {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.code-grid {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.code-chip {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #181e2e;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Alt Bilgi (Footer) */
+footer {
+  text-align: center;
+  padding: 30px 5%;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 40px 24px;
+  }
+  .brand {
+    font-size: 1.25rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="brand">CENDERME<span>.HUB</span></a>
+  <div class="user-badge">@cenderme</div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Resmi Oyun Arşivi</span>
+    <h1>CENDERME OYUN MERKEZİ</h1>
+    <p>Özel geliştirilen web oyunları, simülasyonlar ve aksiyon dolu görevler tek bir adreste. İstediğin oyunu seç ve hemen tarayıcı üzerinden oynamaya başla.</p>
+    <a href="#oyunlar" class="hero-btn">OYUNLARI KEŞFET</a>
+  </div>
+</section>
+
+<div class="section-header" id="oyunlar">
+  <h2>OYUNLARIM</h2>
+  <div class="filter-group" role="group" aria-label="Oyun kategorileri">
+    <button class="filter-btn active" data-filter="all">Tümü</button>
+    <button class="filter-btn" data-filter="aksiyon">Aksiyon</button>
+    <button class="filter-btn" data-filter="refleks">Refleks</button>
+    <button class="filter-btn" data-filter="strateji">Strateji</button>
+  </div>
+</div>
+
+<main class="games-grid" id="gamesGrid">
+  <!-- 1. OYUN KARTI -->
+  <article class="game-card" data-genre="refleks">
+    <div class="game-cover">
+      <span class="genre-badge">Refleks</span>
+      <div class="game-cover-placeholder">01</div>
+    </div>
+    <div class="game-info">
+      <h3 class="game-title">Cyber Reflex</h3>
+      <p class="game-desc">20 saniyelik sürede beliren siber hedefleri en hızlı şekilde vur ve yüksek skor topla.</p>
+      <button class="play-btn" data-game="reflex">OYNA</button>
+    </div>
+  </article>
+
+  <!-- 2. OYUN KARTI -->
+  <article class="game-card" data-genre="aksiyon">
+    <div class="game-cover">
+      <span class="genre-badge">Aksiyon</span>
+      <div class="game-cover-placeholder">02</div>
+    </div>
+    <div class="game-info">
+      <h3 class="game-title">Pulse Overload</h3>
+      <p class="game-desc">Kalkan enerjini kritik seviyeye çıkmadan dengele ve çekirdeği aşırı yüklenmeden koru.</p>
+      <button class="play-btn" data-game="pulse">OYNA</button>
+    </div>
+  </article>
+
+  <!-- 3. OYUN KARTI -->
+  <article class="game-card" data-genre="strateji">
+    <div class="game-cover">
+      <span class="genre-badge">Strateji</span>
+      <div class="game-cover-placeholder">03</div>
+    </div>
+    <div class="game-info">
+      <h3 class="game-title">Grid Breaker</h3>
+      <p class="game-desc">Gizli 3 haneli erişim kodunu en az denemede çözerek güvenlik kilidini kır.</p>
+      <button class="play-btn" data-game="code">OYNA</button>
+    </div>
+  </article>
+</main>
+
+<!-- Oyun Penceresi -->
+<div class="modal-backdrop" id="gameModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">OYUN</span>
+      <button class="close-btn" id="closeModal">KAPAT ✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="game-stage" id="gameStage"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 CENDERME | Tüm Hakları Saklıdır.
+</footer>
+
+<script>
+  // Kategori Filtreleme
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const gameCards = document.querySelectorAll('.game-card');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      gameCards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.genre === filter;
+        card.style.display = match ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // Oyun Penceresi Kontrolü
+  const modal = document.getElementById('gameModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const gameStage = document.getElementById('gameStage');
+  const closeModal = document.getElementById('closeModal');
+  let activeTimer = null;
+
+  function clearActiveGame() {
+    if (activeTimer) {
+      clearInterval(activeTimer);
+      activeTimer = null;
+    }
+    gameStage.innerHTML = '';
+  }
+
+  function openModal(title) {
+    clearActiveGame();
+    modalTitle.textContent = title;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function hideModal() {
+    clearActiveGame();
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  closeModal.addEventListener('click', hideModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) hideModal();
+  });
+
+  // 1. Oyun: Cyber Reflex
+  function startReflexGame() {
+    openModal('CYBER REFLEX');
+    let score = 0;
+    let timeLeft = 20;
+
+    gameStage.innerHTML = `
+      <p id="reflexInfo">Süre: <strong>20s</strong> | Skor: <strong>0</strong></p>
+      <div class="target-box" id="targetBox">VUR</div>
+    `;
+
+    const info = document.getElementById('reflexInfo');
+    const target = document.getElementById('targetBox');
+
+    target.addEventListener('click', () => {
+      if (timeLeft <= 0) return;
+      score++;
+      target.style.transform = `translate(${Math.random() * 140 - 70}px, ${Math.random() * 60 - 30}px)`;
+      info.innerHTML = `Süre: <strong>${timeLeft}s</strong> | Skor: <strong>${score}</strong>`;
+    });
+
+    activeTimer = setInterval(() => {
+      timeLeft--;
+      info.innerHTML = `Süre: <strong>${timeLeft}s</strong> | Skor: <strong>${score}</strong>`;
+      if (timeLeft <= 0) {
+        clearInterval(activeTimer);
+        gameStage.innerHTML = `
+          <h3>Süre Doldu!</h3>
+          <p>Toplam Skorun: <strong>${score}</strong></p>
+          <button class="action-btn" onclick="startReflexGame()">Tekrar Oyna</button>
+        `;
+      }
+    }, 1000);
+  }
+
+  // 2. Oyun: Pulse Overload
+  function startPulseGame() {
+    openModal('PULSE OVERLOAD');
+    let charge = 45;
+    let survived = 0;
+
+    gameStage.innerHTML = `
+      <p id="pulseStatus">Yük: <strong>45%</strong> | Hayatta Kalma: <strong>0s</strong></p>
+      <button class="action-btn" id="coolBtn">SOĞUT (-18%)</button>
+    `;
+
+    const status = document.getElementById('pulseStatus');
+    const coolBtn = document.getElementById('coolBtn');
+
+    coolBtn.addEventListener('click', () => {
+      charge = Math.max(5, charge - 18);
+      status.innerHTML = `Yük: <strong>${charge}%</strong> | Hayatta Kalma: <strong>${survived}s</strong>`;
+    });
+
+    activeTimer = setInterval(() => {
+      survived++;
+      charge += 12;
+      status.innerHTML = `Yük: <strong>${charge}%</strong> | Hayatta Kalma: <strong>${survived}s</strong>`;
+
+      if (charge >= 100) {
+        clearInterval(activeTimer);
+        gameStage.innerHTML = `
+          <h3>Çekirdek Aşırı Yüklendi!</h3>
+          <p><strong>${survived} saniye</strong> dayanabildin.</p>
+          <button class="action-btn" onclick="startPulseGame()">Tekrar Dene</button>
+        `;
+      }
+    }, 800);
+  }
+
+  // 3. Oyun: Grid Breaker
+  function startCodeGame() {
+    openModal('GRID BREAKER');
+    const secret = String(Math.floor(100 + Math.random() * 900));
+    let guess = '';
+    let attempts = 0;
+
+    gameStage.innerHTML = `
+      <p>3 haneli gizli kodu bul (İpucu: Her rakam 0-9 arası).</p>
+      <div class="code-grid" id="codeGrid"></div>
+      <p id="guessDisplay">Seçilen: <strong>---</strong></p>
+      <p id="hintText">Deneme: 0</p>
+    `;
+
+    const grid = document.getElementById('codeGrid');
+    const display = document.getElementById('guessDisplay');
+    const hint = document.getElementById('hintText');
+
+    for (let i = 0; i <= 9; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'code-chip';
+      btn.textContent = i;
+      btn.addEventListener('click', () => {
+        guess += i;
+        display.innerHTML = `Seçilen: <strong>${guess.padEnd(3, '-')}</strong>`;
+
+        if (guess.length === 3) {
+          attempts++;
+          if (guess === secret) {
+            gameStage.innerHTML = `
+              <h3>Erişim Sağlandı!</h3>
+              <p>Kod: <strong>${secret}</strong> | Deneme: <strong>${attempts}</strong></p>
+              <button class="action-btn" onclick="startCodeGame()">Yeni Kod</button>
+            `;
+          } else {
+            let exact = 0;
+            for (let k = 0; k < 3; k++) {
+              if (guess[k] === secret[k]) exact++;
+            }
+            const dir = Number(guess) < Number(secret) ? 'Daha büyük bir sayı dene ↑' : 'Daha küçük bir sayı dene ↓';
+            hint.textContent = `Deneme ${attempts}: Doğru yerdeki rakam: ${exact} | ${dir}`;
+            guess = '';
+            display.innerHTML = `Seçilen: <strong>---</strong>`;
+          }
+        }
+      });
+      grid.appendChild(btn);
+    }
+  }
+
+  document.querySelectorAll('.play-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const type = btn.dataset.game;
+      if (type === 'reflex') startReflexGame();
+      if (type === 'pulse') startPulseGame();
+      if (type === 'code') startCodeGame();
+    });
+  });
+</script>
+
+</body>
+</html>
